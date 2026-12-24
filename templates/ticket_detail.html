@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2>{{ ticket.title }}</h2>
+        <p><strong>Description:</strong> {{ ticket.description }}</p>
+        <p><strong>Priority:</strong> {{ ticket.priority }}</p>
+        <p><strong>Category:</strong> {{ ticket.category.name }}</p>
+        <p><strong>Reporter:</strong> {{ ticket.reporter.username }}</p>
+        <p><strong>Created:</strong> {{ ticket.created_at|date:"d M Y" }}</p>
+        <a href="{% url 'ticket_list' %}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">All Tickets</h2>
+{% for ticket in tickets %}
+<div class="card mb-3 shadow-sm">
+    <div class="card-body">
+        <h4>
+            <a href="{% url 'ticket_detail' ticket.pk %}">
+                {{ ticket.title }}
+            </a>
+        </h4>
+        <p>Priority: {{ ticket.priority }}</p>
+        <p>Category: {{ ticket.category.name }}</p>
+        <p>Reporter: {{ ticket.reporter.username }}</p>
+        <p>Created: {{ ticket.created_at|date:"d M Y" }}</p>
+    </div>
+</div>
+{% empty %}
+<p>No tickets yet.</p>
+{% endfor %}
+{% endblock %}
