@@ -3,11 +3,14 @@
 <div class="card shadow-sm">
     <div class="card-body">
         <h2>{{ ticket.title }}</h2>
-        <p><strong>Description:</strong> {{ ticket.description }}</p>
-        <p><strong>Priority:</strong> {{ ticket.priority }}</p>
-        <p><strong>Category:</strong> {{ ticket.category.name }}</p>
-        <p><strong>Reporter:</strong> {{ ticket.reporter.username }}</p>
-        <p><strong>Created:</strong> {{ ticket.created_at|date:"d M Y" }}</p>
+        <p>Description: {{ ticket.description }}</p>
+        <p>Priority: {{ ticket.priority }}</p>
+        <p>Category: {{ ticket.category.name }}</p>
+        <p>Reporter: {{ ticket.reporter.username }}</p>
+        <p>Created: {{ ticket.created_at|date:"d M Y" }}</p>
+        {% if user == ticket.reporter %}
+        <a href="{% url 'ticket_edit' ticket.pk %}" class="btn btn-warning">Edit</a>
+        {% endif %}
         <a href="{% url 'ticket_list' %}" class="btn btn-secondary">Back to List</a>
     </div>
 </div>
